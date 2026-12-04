@@ -1,3 +1,4 @@
+[![CI](https://github.com/onurixlatam/onurix-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/onurixlatam/onurix-csharp/actions/workflows/ci.yml)
 [![C#](https://img.shields.io/badge/C%23-9.0+-239120?style=flat&logo=csharp&logoColor=white)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![.NET](https://img.shields.io/badge/.NET-6.0+-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat)](https://opensource.org/licenses/MIT)
