@@ -17,10 +17,7 @@ namespace PruebaOnurix
             };
             HttpResponseMessage request = httpClient.GetAsync($"api/v1/balance?client={client}&key={key}").Result;
             string responseString = request.Content.ReadAsStringAsync().Result;
-            if(!String.IsNullOrEmpty(responseString))
-            {
-                BalanceResponse balance = JsonConvert.DeserializeObject<BalanceResponse>(responseString);
-            }
+            Console.WriteLine(responseString);
         }
     }
 }

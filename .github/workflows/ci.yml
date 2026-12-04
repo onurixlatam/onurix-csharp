@@ -20,7 +20,10 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Compilar los ejemplos
         run: |
+          fallos=0
           for p in $(git ls-files '*.csproj'); do
             echo "▶ $p"
-            dotnet build "$p" --nologo -v quiet
+            dotnet build "$p" --nologo -v quiet || fallos=$((fallos+1))
           done
+          echo "Proyectos con errores: $fallos"
+          test "$fallos" -eq 0
