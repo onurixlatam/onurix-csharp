@@ -17,7 +17,7 @@ namespace PruebaOnurix
             {
                 BaseAddress = new Uri("https://www.onurix.com/"),
             };
-            HttpResponseMessage request = httpClient.GetAsync($"api/v1/group/{id}/contacts/list?key={key}&client={client}&page{page}").Result;
+            HttpResponseMessage request = httpClient.GetAsync($"api/v1/group/{id}/contacts/list?key={key}&client={client}&page={page}").Result;
             string responseString = request.Content.ReadAsStringAsync().Result;
             Console.WriteLine(responseString);
         }

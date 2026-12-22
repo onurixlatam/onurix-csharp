@@ -26,7 +26,7 @@ namespace PruebaOnurix
             {
                 BaseAddress = new Uri("https://www.onurix.com"),
             };
-            HttpResponseMessage request = httpClient.PostAsync("/api/v1/call/2fa/send-call", new FormUrlEncodedContent(parameters)).Result;
+            HttpResponseMessage request = httpClient.PostAsync("/api/v1/call/2fa/send", new FormUrlEncodedContent(parameters)).Result;
             string responseString = request.Content.ReadAsStringAsync().Result;
             Console.WriteLine(responseString);
         }

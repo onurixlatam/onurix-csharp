@@ -55,19 +55,19 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | `Balance.cs`             | `GET`  | Consulta el saldo de créditos de la cuenta.                   |
 | `Security.cs`            | `POST` | Bloquea un número de teléfono para no recibir comunicaciones. |
 | `VerificationCode2FA.cs` | `POST` | Realiza la verificación de un código 2FA.                     |
-| `VerificationMessage.cs` | `GET`  | Verifica el estado de un envío de SMS o llamada.              |
+| `VerificationMessage.cs` | `GET`  | Consulta el estado de los mensajes de un envío, página por página. |
 
 ### Groups and Contacts
 | Archivo                         | Método | Descripción                              |
 | :------------------------------ | :----- | :--------------------------------------- |
 | `AssociateContactToGroup.cs`    | `POST` | Asocia un contacto a un grupo.           |
 | `ContactCreate.cs`              | `POST` | Crea un nuevo contacto.                  |
-| `ContactDelete.cs`              | `POST` | Elimina un contacto.                     |
+| `ContactDelete.cs`              | `DELETE` | Elimina un contacto.                     |
 | `ContactGroupList.cs`           | `GET`  | Lista los contactos de un grupo.         |
 | `ContactUpdate.cs`              | `POST` | Actualiza la información de un contacto. |
-| `DisassociateContactToGroup.cs` | `POST` | Desasocia un contacto de un grupo.       |
+| `DisassociateContactToGroup.cs` | `DELETE` | Desasocia un contacto de un grupo.       |
 | `GroupCreate.cs`                | `POST` | Crea un nuevo grupo de contactos.        |
-| `GroupDelete.cs`                | `POST` | Elimina un grupo de contactos.           |
+| `GroupDelete.cs`                | `DELETE` | Elimina un grupo de contactos.           |
 | `GroupList.cs`                  | `GET`  | Lista todos los grupos de la cuenta.     |
 | `GroupUpdate.cs`                | `POST` | Actualiza el nombre de un grupo.         |
 
@@ -80,7 +80,7 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 ### URL
 | Archivo           | Método | Descripción                                |
 | :---------------- | :----- | :----------------------------------------- |
-| `Statistics.cs`   | `GET`  | Obtiene las estadísticas de una URL corta. |
+| `Statistics.cs`   | `POST` | Obtiene las estadísticas de una URL corta. |
 | `URLShortener.cs` | `POST` | Crea una URL corta.                        |
 
 ### WhatsApp
@@ -88,7 +88,7 @@ A continuación, se detalla cada endpoint de ejemplo y el método HTTP que utili
 | :----------------------- | :------------ | :-------------------------------------------------------------- |
 | `SendWhatsApp2FA.cs`     | `POST (JSON)` | Envía un mensaje de WhatsApp con un código de verificación 2FA. |
 | `WhatsAppGeneralSend.cs` | `POST (JSON)` | Envía un mensaje de WhatsApp usando una plantilla.              |
-| `SendWhatsAppWithoutTemplate.cs` | `POST (JSON)` | Envía un mensaje de WhatsApp sin usar una plantilla. |
+| `SendWhatsAppWithoutTemplate.cs` | `POST (JSON)` | Envía un mensaje de WhatsApp sin usar una plantilla: texto, imagen, documento, video o audio. |
 
 ## 📖 Uso
 
@@ -132,7 +132,7 @@ Para usar los ejemplos, necesitas reemplazar los valores de los placeholders (`A
 | `name`     | Nombre para un contacto o grupo.                                            | `Mi Grupo`                                   |
 | `lastname` | Apellido para un contacto.                                                  | `Pérez`                                      |
 | `email`    | Correo electrónico de un contacto.                                          | `ejemplo@email.com`                          |
-| `id`       | ID de un recurso (mensaje, contacto, grupo).                                | `12345`                                      |
+| `id`       | ID de un recurso (envío, contacto, grupo).                                  | `12345`                                      |
 | `group-id` | ID de un grupo.                                                             | `6789`                                       |
 | `groups`   | IDs de grupos separados por comas.                                          | `1,2,3`                                      |
 | `app-name` | Nombre de la aplicación 2FA creada en Onurix.                               | `MiApp`                                      |
@@ -143,15 +143,18 @@ Para usar los ejemplos, necesitas reemplazar los valores de los placeholders (`A
 | :----------- | :----------- | :----------------------------------------------------------------------- |
 | **SMS**      | `sms`        | Contenido del mensaje de texto a enviar.                                 |
 | **SMS**      | `is-transactional` | (Opcional) `1` (por defecto): mensaje transaccional. `0`: mensaje comercial; los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan SMS se rechazan con el error `1010`. |
+| **Estado del mensaje** | `id` | ID del envío: el primer `id` de la respuesta del envío, no el que está dentro de `data`. |
+| **Estado del mensaje** | `limit` | (Opcional) Mensajes por página, máximo `100`. |
+| **Estado del mensaje** | `page` | (Opcional) El `next_page` de la respuesta anterior. Repite hasta que sea `null`. |
 | **Llamadas** | `message`    | Mensaje que se reproducirá en la llamada.                                |
 | **Llamadas** | `voice`      | Voz a usar en la llamada (ej. `Mariana`, `Penelope`).                    |
 | **Llamadas** | `audio-code` | ID de un audio previamente cargado en la plataforma.                     |
 | **URL**      | `url-long`   | La URL original que deseas acortar.                                      |
 | **URL**      | `alias`      | (Opcional) Alias personalizado para la URL corta.                        |
-| **WhatsApp** | `templateId` | ID de la plantilla de WhatsApp aprobada por Meta.                        |
+| **WhatsApp** | `template-id` | ID de la plantilla de WhatsApp aprobada por Meta.                        |
 | **WhatsApp** | `data`       | Un objeto C# que se convertirá a JSON con los valores para la plantilla. |
-| **WhatsApp** | `from_phone_meta_id` | ID del Meta del teléfono que enviará el mensaje. |
-| **WhatsApp** | `message` | Objeto JSON que contiene el tipo y valor del mensaje. |
+| **WhatsApp** | `phone-sender-id` | ID del número remitente registrado en Meta. |
+| **WhatsApp** | `message` | Objeto JSON con el tipo (`text`, `image`, `document`, `video` o `audio`) y el valor del mensaje. Para un archivo, el valor es un objeto con `link` o `meta_media_id`. |
 
 ### Ejemplo de parámetros para `sms/SendSMS.cs`
 
